@@ -220,7 +220,7 @@ const UpdateEmployeeModal = ({
                     <>
                       <TextInput
                         className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
-                        placeholder="Ex. A or N/A"
+                        placeholder="Enter Middle Initial"
                         value={value ?? ""}
                         onChangeText={onChange}
                         onBlur={onBlur}
