@@ -2,7 +2,7 @@
   "expo": {
     "name": "DOLECalc",
     "slug": "WageCalculator",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dolecalc",
@@ -18,7 +18,8 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#ffffff",
+        "versionCode": 2
       },
       "edgeToEdgeEnabled": true,
       "package": "com.mosesalcantara.DOLECalc"

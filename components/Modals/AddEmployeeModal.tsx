@@ -7,7 +7,6 @@ import { daysOptions, parseNumber, toastVisibilityTime } from "@/utils/globals";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { and, sql } from "drizzle-orm";
 import { Controller, useForm } from "react-hook-form";
-import * as yup from "yup";
 import {
   Modal,
   Pressable,
@@ -18,15 +17,19 @@ import {
 } from "react-native";
 import Toast from "react-native-toast-message";
 import { useImmer } from "use-immer";
+import * as yup from "yup";
 
 type Props = { db: Db; establishment: Establishment; refetch: () => void };
 
 const AddEmployeeModal = ({ db, establishment, refetch }: Props) => {
   const [isVisible, setIsVisible] = useImmer(false);
 
-const validationSchema = schema.shape({
-  middle_initial: yup.string().default(""), 
-});
+  const validationSchema = schema.shape({
+    middle_initial: yup
+      .string()
+      .matches(/^[A-Za-z]?$/, "Middle initial must be one character or blank")
+      .default(""),
+  });
 
   const {
     control,
@@ -64,9 +67,10 @@ const validationSchema = schema.shape({
       });
 
       const record = records.find((employee) => {
-        const employeeMiddleInitial = (employee.middle_initial?.toLowerCase()) ?? "";
+        const employeeMiddleInitial =
+          employee.middle_initial?.toLowerCase() ?? "";
         const valuesMiddleInitial =
-          (formattedValues.middle_initial?.toLowerCase()) ?? "";
+          formattedValues.middle_initial?.toLowerCase() ?? "";
 
         if (employeeMiddleInitial.length > 1) {
           return (
@@ -208,7 +212,7 @@ const validationSchema = schema.shape({
                   )}
                 />
 
-                {/* <ErrorMessage error={errors.middle_initial} /> */}
+                <ErrorMessage error={errors.middle_initial} />
               </View>
 
               <View className="w-[49%]">
@@ -294,7 +298,9 @@ const validationSchema = schema.shape({
                 className="rounded border bg-black py-3"
                 onPress={handleSubmit(onSubmit)}
               >
-                <Text className="text-center text-white font-b text-lg">Save</Text>
+                <Text className="text-center font-b text-lg text-white">
+                  Save
+                </Text>
               </TouchableOpacity>
               <TouchableOpacity
                 className="rounded border bg-white py-3"
