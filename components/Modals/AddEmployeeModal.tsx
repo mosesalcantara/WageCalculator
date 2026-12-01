@@ -8,6 +8,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { and, sql } from "drizzle-orm";
 import { Controller, useForm } from "react-hook-form";
 import {
+  KeyboardAvoidingView,
   Modal,
   Pressable,
   Text,
@@ -138,179 +139,183 @@ const AddEmployeeModal = ({ db, establishment, refetch }: Props) => {
           onPress={() => setIsVisible(false)}
         ></Pressable>
 
-        <View className="flex-1 items-center justify-center bg-black/40">
-          <View className="absolute bottom-0.5 w-full gap-2 rounded-t-xl bg-primary px-8 py-6">
-            <View className="flex-row flex-wrap justify-between gap-1">
-              <View className="w-[49%]">
-                <Text className="mb-2 text-left font-b text-lg text-black">
-                  Last Name
-                </Text>
+        <KeyboardAvoidingView behavior="padding" className="flex-1">
+          <View className="flex-1 items-center justify-center bg-black/40">
+            <View className="absolute bottom-0.5 w-full gap-2 rounded-t-xl bg-primary px-8 py-6">
+              <View className="flex-row flex-wrap justify-between gap-1">
+                <View className="w-[49%]">
+                  <Text className="mb-2 text-left font-b text-lg text-black">
+                    Last Name
+                  </Text>
 
-                <Controller
-                  control={control}
-                  name="last_name"
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <>
-                      <TextInput
-                        className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
-                        placeholder="Enter last name"
-                        value={value}
-                        onChangeText={onChange}
-                        onBlur={onBlur}
-                      />
-                    </>
-                  )}
-                />
+                  <Controller
+                    control={control}
+                    name="last_name"
+                    render={({ field: { value, onChange, onBlur } }) => (
+                      <>
+                        <TextInput
+                          className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
+                          placeholder="Enter last name"
+                          value={value}
+                          onChangeText={onChange}
+                          onBlur={onBlur}
+                        />
+                      </>
+                    )}
+                  />
 
-                <ErrorMessage error={errors.last_name} />
+                  <ErrorMessage error={errors.last_name} />
+                </View>
+
+                <View className="w-[49%]">
+                  <Text className="mb-2 text-left font-b text-lg text-black">
+                    First Name
+                  </Text>
+
+                  <Controller
+                    control={control}
+                    name="first_name"
+                    render={({ field: { value, onChange, onBlur } }) => (
+                      <>
+                        <TextInput
+                          className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
+                          placeholder="Enter first name"
+                          value={value}
+                          onChangeText={onChange}
+                          onBlur={onBlur}
+                        />
+                      </>
+                    )}
+                  />
+
+                  <ErrorMessage error={errors.first_name} />
+                </View>
               </View>
 
-              <View className="w-[49%]">
-                <Text className="mb-2 text-left font-b text-lg text-black">
-                  First Name
-                </Text>
+              <View className="flex-row flex-wrap justify-between gap-1">
+                <View className="w-[49%]">
+                  <Text className="mb-2 text-left font-b text-lg text-black">
+                    Middle Initial
+                  </Text>
 
-                <Controller
-                  control={control}
-                  name="first_name"
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <>
-                      <TextInput
-                        className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
-                        placeholder="Enter first name"
-                        value={value}
-                        onChangeText={onChange}
-                        onBlur={onBlur}
-                      />
-                    </>
-                  )}
-                />
+                  <Controller
+                    control={control}
+                    name="middle_initial"
+                    render={({ field: { value, onChange, onBlur } }) => (
+                      <>
+                        <TextInput
+                          className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
+                          placeholder="Enter Middle Initial"
+                          placeholderTextColor="#6B7280"
+                          value={value ?? ""}
+                          onChangeText={onChange}
+                          onBlur={onBlur}
+                        />
+                      </>
+                    )}
+                  />
 
-                <ErrorMessage error={errors.first_name} />
-              </View>
-            </View>
+                  <ErrorMessage error={errors.middle_initial} />
+                </View>
 
-            <View className="flex-row flex-wrap justify-between gap-1">
-              <View className="w-[49%]">
-                <Text className="mb-2 text-left font-b text-lg text-black">
-                  Middle Initial
-                </Text>
+                <View className="w-[49%]">
+                  <Text className="mb-2 text-left font-b text-lg text-black">
+                    Rate
+                  </Text>
 
-                <Controller
-                  control={control}
-                  name="middle_initial"
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <>
-                      <TextInput
-                        className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
-                        placeholder="Enter Middle Initial"
-                        value={value ?? ""}
-                        onChangeText={onChange}
-                        onBlur={onBlur}
-                      />
-                    </>
-                  )}
-                />
+                  <Controller
+                    control={control}
+                    name="rate"
+                    render={({ field: { value, onChange, onBlur } }) => (
+                      <>
+                        <TextInput
+                          className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
+                          keyboardType="numeric"
+                          placeholder="Enter rate"
+                          placeholderTextColor="#6B7280"
+                          value={value ? `${value}` : ""}
+                          onChangeText={onChange}
+                          onBlur={onBlur}
+                        />
+                      </>
+                    )}
+                  />
 
-                <ErrorMessage error={errors.middle_initial} />
-              </View>
-
-              <View className="w-[49%]">
-                <Text className="mb-2 text-left font-b text-lg text-black">
-                  Rate
-                </Text>
-
-                <Controller
-                  control={control}
-                  name="rate"
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <>
-                      <TextInput
-                        className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
-                        keyboardType="numeric"
-                        placeholder="Enter rate"
-                        value={value ? `${value}` : ""}
-                        onChangeText={onChange}
-                        onBlur={onBlur}
-                      />
-                    </>
-                  )}
-                />
-
-                <ErrorMessage error={errors.rate} />
-              </View>
-            </View>
-
-            <View className="flex-row flex-wrap justify-between gap-1">
-              <View className="w-[49%]">
-                <Text className="mb-2 text-left font-b text-lg text-black">
-                  Work Week Start
-                </Text>
-
-                <Controller
-                  control={control}
-                  name="start_day"
-                  defaultValue="Monday"
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <>
-                      <Select
-                        value={value}
-                        options={daysOptions}
-                        placeholder="Select Day"
-                        onChange={onChange}
-                        onBlur={onBlur}
-                      />
-                    </>
-                  )}
-                />
-
-                <ErrorMessage error={errors.start_day} />
+                  <ErrorMessage error={errors.rate} />
+                </View>
               </View>
 
-              <View className="w-[49%]">
-                <Text className="mb-2 text-left font-b text-lg text-black">
-                  Work Week End
-                </Text>
+              <View className="flex-row flex-wrap justify-between gap-1">
+                <View className="w-[49%]">
+                  <Text className="mb-2 text-left font-b text-lg text-black">
+                    Work Week Start
+                  </Text>
 
-                <Controller
-                  control={control}
-                  name="end_day"
-                  defaultValue="Friday"
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <>
-                      <Select
-                        value={value}
-                        options={daysOptions}
-                        placeholder="Select Day"
-                        onChange={onChange}
-                        onBlur={onBlur}
-                      />
-                    </>
-                  )}
-                />
+                  <Controller
+                    control={control}
+                    name="start_day"
+                    defaultValue="Monday"
+                    render={({ field: { value, onChange, onBlur } }) => (
+                      <>
+                        <Select
+                          value={value}
+                          options={daysOptions}
+                          placeholder="Select Day"
+                          onChange={onChange}
+                          onBlur={onBlur}
+                        />
+                      </>
+                    )}
+                  />
 
-                <ErrorMessage error={errors.end_day} />
+                  <ErrorMessage error={errors.start_day} />
+                </View>
+
+                <View className="w-[49%]">
+                  <Text className="mb-2 text-left font-b text-lg text-black">
+                    Work Week End
+                  </Text>
+
+                  <Controller
+                    control={control}
+                    name="end_day"
+                    defaultValue="Friday"
+                    render={({ field: { value, onChange, onBlur } }) => (
+                      <>
+                        <Select
+                          value={value}
+                          options={daysOptions}
+                          placeholder="Select Day"
+                          onChange={onChange}
+                          onBlur={onBlur}
+                        />
+                      </>
+                    )}
+                  />
+
+                  <ErrorMessage error={errors.end_day} />
+                </View>
               </View>
-            </View>
 
-            <View className="mt-6 gap-3">
-              <TouchableOpacity
-                className="rounded border bg-black py-3"
-                onPress={handleSubmit(onSubmit)}
-              >
-                <Text className="text-center font-b text-lg text-white">
-                  Save
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                className="rounded border bg-white py-3"
-                onPress={() => setIsVisible(false)}
-              >
-                <Text className="text-center font-b text-lg">Cancel</Text>
-              </TouchableOpacity>
+              <View className="mt-6 gap-3">
+                <TouchableOpacity
+                  className="rounded border bg-black py-3"
+                  onPress={() => handleSubmit(onSubmit)()}
+                >
+                  <Text className="text-center font-b text-lg text-white">
+                    Save
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  className="rounded border bg-white py-3"
+                  onPress={() => setIsVisible(false)}
+                >
+                  <Text className="text-center font-b text-lg">Cancel</Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </>
   );

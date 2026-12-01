@@ -12,6 +12,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { eq, sql } from "drizzle-orm";
 import { Controller, useForm } from "react-hook-form";
 import {
+  KeyboardAvoidingView,
   Modal,
   Pressable,
   Text,
@@ -91,94 +92,96 @@ const AddEstablishmentModal = ({ db, refetch }: Props) => {
         visible={isVisible}
         onRequestClose={() => setIsVisible(false)}
       >
-        <Pressable
-          className="bg-black/40"
-          style={{ flex: 2 }}
-          onPress={() => setIsVisible(false)}
-        ></Pressable>
+        <KeyboardAvoidingView behavior="padding" className="flex-1">
+          <Pressable
+            className="bg-black/40"
+            style={{ flex: 2 }}
+            onPress={() => setIsVisible(false)}
+          ></Pressable>
 
-        <View className="flex-1 items-center justify-center bg-black/40">
-          <View className="absolute bottom-0.5 w-full gap-2 rounded-t-xl bg-primary px-8 py-6">
-            <View>
-              <Text className="mb-2 mt-2 text-left font-b text-xl text-black">
-                Name
-              </Text>
-
-              <Controller
-                control={control}
-                name="name"
-                render={({ field: { value, onChange, onBlur } }) => (
-                  <>
-                    <TextInput
-                      className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
-                      placeholder="Enter name"
-                      value={value}
-                      onChangeText={onChange}
-                      onBlur={onBlur}
-                    />
-                  </>
-                )}
-              />
-
-              <ErrorMessage error={errors.name} />
-            </View>
-
-            <View>
-              <Text className="mb-2 text-left font-b text-xl text-black">
-                Size
-              </Text>
-
-              <Controller
-                control={control}
-                name="size"
-                defaultValue="Employing 10 or more workers"
-                render={({ field: { value, onChange, onBlur } }) => (
-                  <>
-                    <Select
-                      value={value}
-                      options={[
-                        {
-                          label: "Employing 1 to 5 workers",
-                          value: "Employing 1 to 5 workers",
-                        },
-                        {
-                          label: "Employing 1 to 9 workers",
-                          value: "Employing 1 to 9 workers",
-                        },
-                        {
-                          label: "Employing 10 or more workers",
-                          value: "Employing 10 or more workers",
-                        },
-                      ]}
-                      placeholder="Select Size"
-                      onChange={onChange}
-                      onBlur={onBlur}
-                    />
-                  </>
-                )}
-              />
-
-              <ErrorMessage error={errors.size} />
-            </View>
-
-            <View className="mt-6 gap-3">
-              <TouchableOpacity
-                className="rounded border bg-black py-3"
-                onPress={handleSubmit(onSubmit)}
-              >
-                <Text className="text-center font-b text-lg text-white">
-                  Save
+          <View className="flex-1 items-center justify-center bg-black/40">
+            <View className="absolute bottom-0.5 w-full gap-2 rounded-t-xl bg-primary px-8 pb-12 pt-6">
+              <View>
+                <Text className="mb-3 text-left font-b text-xl text-black">
+                  Name
                 </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                className="rounded border bg-white py-3"
-                onPress={() => setIsVisible(false)}
-              >
-                <Text className="text-center font-b text-lg">Cancel</Text>
-              </TouchableOpacity>
+
+                <Controller
+                  control={control}
+                  name="name"
+                  render={({ field: { value, onChange, onBlur } }) => (
+                    <>
+                      <TextInput
+                        className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
+                        placeholder="Enter name"
+                        value={value}
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                      />
+                    </>
+                  )}
+                />
+
+                <ErrorMessage error={errors.name} />
+              </View>
+
+              <View>
+                <Text className="mb-2 text-left font-b text-xl text-black">
+                  Size
+                </Text>
+
+                <Controller
+                  control={control}
+                  name="size"
+                  defaultValue="Employing 10 or more workers"
+                  render={({ field: { value, onChange, onBlur } }) => (
+                    <>
+                      <Select
+                        value={value}
+                        options={[
+                          {
+                            label: "Employing 1 to 5 workers",
+                            value: "Employing 1 to 5 workers",
+                          },
+                          {
+                            label: "Employing 1 to 9 workers",
+                            value: "Employing 1 to 9 workers",
+                          },
+                          {
+                            label: "Employing 10 or more workers",
+                            value: "Employing 10 or more workers",
+                          },
+                        ]}
+                        placeholder="Select Size"
+                        onChange={onChange}
+                        onBlur={onBlur}
+                      />
+                    </>
+                  )}
+                />
+
+                <ErrorMessage error={errors.size} />
+              </View>
+
+              <View className="mt-6 gap-5">
+                <TouchableOpacity
+                  className="rounded border bg-black py-3"
+                  onPress={() => handleSubmit(onSubmit)()}
+                >
+                  <Text className="text-center font-b text-lg text-white">
+                    Save
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  className="rounded border bg-white py-3"
+                  onPress={() => setIsVisible(false)}
+                >
+                  <Text className="text-center font-b text-lg">Cancel</Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </>
   );

@@ -9,6 +9,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { and, eq, sql } from "drizzle-orm";
 import { Controller, useForm } from "react-hook-form";
 import {
+  KeyboardAvoidingView,
   Modal,
   Pressable,
   Text,
@@ -152,6 +153,7 @@ const UpdateEmployeeModal = ({
           onPress={() => setIsVisible(false)}
         ></Pressable>
 
+        <KeyboardAvoidingView behavior="padding" className="flex-1">
         <View className="flex-1 items-center justify-center bg-black/40">
           <View className="absolute bottom-0.5 w-full gap-2 rounded-t-xl bg-primary px-8 py-6">
             <View className="flex-row flex-wrap justify-between gap-1">
@@ -169,6 +171,7 @@ const UpdateEmployeeModal = ({
                       <TextInput
                         className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
                         placeholder="Enter last name"
+                        placeholderTextColor="#6B7280"
                         value={value}
                         onChangeText={onChange}
                         onBlur={onBlur}
@@ -194,6 +197,7 @@ const UpdateEmployeeModal = ({
                       <TextInput
                         className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
                         placeholder="Enter first name"
+                        placeholderTextColor="#6B7280"
                         value={value}
                         onChangeText={onChange}
                         onBlur={onBlur}
@@ -221,6 +225,7 @@ const UpdateEmployeeModal = ({
                       <TextInput
                         className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
                         placeholder="Enter Middle Initial"
+                        placeholderTextColor="#6B7280"
                         value={value ?? ""}
                         onChangeText={onChange}
                         onBlur={onBlur}
@@ -247,6 +252,7 @@ const UpdateEmployeeModal = ({
                         className="mt-0.5 rounded-[0.3125rem] bg-white px-2 font-r"
                         keyboardType="numeric"
                         placeholder="Enter rate"
+                        placeholderTextColor="#6B7280"
                         value={value ? `${value}` : ""}
                         onChangeText={onChange}
                         onBlur={onBlur}
@@ -314,7 +320,7 @@ const UpdateEmployeeModal = ({
             <View className="mt-6 gap-3">
               <TouchableOpacity
                 className="rounded border bg-black py-3"
-                onPress={handleSubmit(onSubmit)}
+                onPress={() => handleSubmit(onSubmit)()}
               >
                 <Text className="text-center font-b text-lg text-white">
                   Update
@@ -329,6 +335,7 @@ const UpdateEmployeeModal = ({
             </View>
           </View>
         </View>
+        </KeyboardAvoidingView>
       </Modal>
     </>
   );

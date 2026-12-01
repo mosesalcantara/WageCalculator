@@ -84,7 +84,7 @@ const AddWageOrderModal = ({ db, name, refetch }: Props) => {
 
   return (
     <>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         className="rounded bg-[#102a47] p-3"
         style={{
           shadowColor: "#000",
@@ -96,7 +96,7 @@ const AddWageOrderModal = ({ db, name, refetch }: Props) => {
         onPress={() => setIsVisible(true)}
       >
         <Text className="text-center font-b text-white">Add Wage Order</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
 
       <Modal
         animationType="slide"

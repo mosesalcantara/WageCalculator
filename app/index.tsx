@@ -75,7 +75,11 @@ const EstablishmentsPage = () => {
           className="mb-8 overflow-hidden rounded-lg"
         >
           <Pressable
-            onPress={() => router.navigate("/homepage/index")}
+            onPress={() => router.navigate({
+                pathname: "/homepage/[id]", //regions  /homepage/[id] 
+                params: { id: "index" },
+              })
+            }
             className="px-8 py-3"
           >
             <Text className="font-regular text-lg font-semibold text-white">

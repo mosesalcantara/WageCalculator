@@ -1,6 +1,24 @@
 import { relations } from "drizzle-orm";
 import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+export const userCredentials = sqliteTable("userCredentials", {
+  id: integer("id").primaryKey({ autoIncrement: true }).notNull(),
+  email: text("email").notNull(),
+  first_name: text("first_name").notNull(),
+  last_name: text("last_name").notNull(),
+  password: text("password").notNull(),
+  created_at: text("created_at").notNull(),
+  verified: integer("verified").notNull(),
+  login_otp_hash: text("login_otp_hash"),
+  login_otp_expires_at: text("login_otp_expires_at"),
+  login_otp_attempts: integer("login_otp_attempts").notNull().default(0),
+});
+
+export const selectedRegion = sqliteTable("selectedRegion", {
+  id: integer("id").primaryKey({ autoIncrement: true }).notNull(),
+  region: text("region").notNull(),
+});
+
 export const establishments = sqliteTable("establishments", {
   id: integer("id").primaryKey({ autoIncrement: true }).notNull(),
   name: text("name").notNull(),
