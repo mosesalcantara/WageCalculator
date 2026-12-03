@@ -909,6 +909,11 @@
             "type": "Regular Holiday"
         },
         {
+            "name": "Feast of the Immaculate Conception of Mary",
+            "date": "2026-12-08",
+            "type": "Special (Non-Working) Day"
+        },
+        {
             "name": "Christmas Eve",
             "date": "2026-12-24",
             "type": "Special (Non-Working) Day"
@@ -922,6 +927,11 @@
             "name": "Rizal Day",
             "date": "2026-12-30",
             "type": "Regular Holiday"
+        },
+        {
+            "name": "Last Day of the Year",
+            "date": "2026-12-31",
+            "type": "Special (Non-Working) Day"
         }
     ]
 }
