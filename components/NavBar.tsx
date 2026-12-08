@@ -16,7 +16,7 @@ const NavBar = ({ title = "DOLECalc", className = "" }: Props) => {
       <View>
         <Text className="text-center font-b text-xl">{title}</Text>
         <Text className="text-center font-sb text-sm">
-          as of October 02, 2026
+          as of December 09, 2026
         </Text>
       </View>
 
