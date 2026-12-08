@@ -933,5 +933,102 @@
             "date": "2026-12-31",
             "type": "Special (Non-Working) Day"
         }
+    ],
+    "2027": [
+        {
+            "name": "New Year's Day",
+            "date": "2027-01-01",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Chinese New Year",
+            "date": "2027-02-06",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "EDSA People Power Revolution Anniversary",
+            "date": "2027-02-25",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "Maundy Thursday",
+            "date": "2027-03-25",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Good Friday",
+            "date": "2027-03-26",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Black Saturday",
+            "date": "2027-03-27",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "Araw ng Kagitingan",
+            "date": "2027-04-09",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Labor Day",
+            "date": "2027-05-01",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Independence Day",
+            "date": "2027-06-12",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Ninoy Aquino Day",
+            "date": "2027-08-21",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "National Heroes Day",
+            "date": "2027-08-30",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "All Saints' Day",
+            "date": "2027-11-01",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "All Souls' Day",
+            "date": "2027-11-02",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "Bonifacio Day",
+            "date": "2027-11-30",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Feast of the Immaculate Conception of Mary",
+            "date": "2027-12-08",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "Christmas Eve",
+            "date": "2027-12-24",
+            "type": "Special (Non-Working) Day"
+        },
+        {
+            "name": "Christmas Day",
+            "date": "2027-12-25",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Rizal Day",
+            "date": "2027-12-30",
+            "type": "Regular Holiday"
+        },
+        {
+            "name": "Last Day of the Year",
+            "date": "2027-12-31",
+            "type": "Special (Non-Working) Day"
+        }
     ]
 }
